@@ -25,7 +25,7 @@ func TestJobRepositoryDbInsert(t *testing.T) {
 	_, err = repo.Insert(video)
 	require.NoError(t, err)
 
-	job, err := domain.NewJob("output_path", "Pending", video)
+	job, err := domain.NewJob("output_path", video)
 	require.Nil(t, err)
 
 	repoJob := repositories.NewJobRepository(db)
@@ -56,7 +56,7 @@ func TestJobRepositoryDbUpdate(t *testing.T) {
 
 	require.NoError(t, err)
 
-	job, err := domain.NewJob("output_path", "Pending", video)
+	job, err := domain.NewJob("output_path", video)
 	require.Nil(t, err)
 
 	repoJob := repositories.NewJobRepository(db)
@@ -64,7 +64,7 @@ func TestJobRepositoryDbUpdate(t *testing.T) {
 
 	require.NoError(t, err)
 
-	job.Status = "Complete"
+	job.Status = domain.JobStatusComplete
 
 	_, err = repoJob.Update(job)
 	require.NoError(t, err)

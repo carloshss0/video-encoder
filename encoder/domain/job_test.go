@@ -15,7 +15,7 @@ func TestNewJob(t *testing.T) {
 	video.FilePath = "path"
 	video.CreatedAt = time.Now()
 
-	job, err := domain.NewJob("path", "Converted", video)
+	job, err := domain.NewJob("path", video)
 
 	require.NotNil(t, job)
 	require.Nil(t, err)
@@ -26,11 +26,11 @@ func TestNewJobVideoWithoutId(t *testing.T) {
 	video.FilePath = "path"
 	video.CreatedAt = time.Now()
 
-	_, err := domain.NewJob("path", "Pending", video)
+	_, err := domain.NewJob("path", video)
 	require.Error(t, err)
 }
 
 func TestNewJobWithoutVideo(t *testing.T) {
-	_, err := domain.NewJob("path", "Pending", nil)
+	_, err := domain.NewJob("path", nil)
 	require.Error(t, err)
 }

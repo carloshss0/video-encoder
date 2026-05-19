@@ -9,6 +9,11 @@ import (
 	uuid "github.com/google/uuid"
 )
 
+const (
+	JobStatusPending  = "Pending"
+	JobStatusComplete = "Complete"
+)
+
 type Job struct {
 	ID               string    `json:"job_id" valid:"uuid" gorm:"type:uuid;primary_key"`
 	OutputBucketPath string    `json:"output_bucket_path" valid:"notnull"`
@@ -20,7 +25,7 @@ type Job struct {
 	UpdatedAt        time.Time `json:"updated_at" valid:"-"`
 }
 
-func NewJob(output string, status string, video *Video) (*Job, error) {
+func NewJob(output string, video *Video) (*Job, error) {
 	if video == nil {
 		return nil, fmt.Errorf("video is required")
 	}
@@ -31,7 +36,6 @@ func NewJob(output string, status string, video *Video) (*Job, error) {
 
 	job := Job{
 		OutputBucketPath: output,
-		Status:           status,
 		Video:            video,
 	}
 
@@ -53,6 +57,7 @@ func (job *Job) prepare() {
 	job.CreatedAt = time.Now()
 	job.UpdatedAt = time.Now()
 	job.VideoID = job.Video.ID
+	job.Status = JobStatusPending
 }
 
 func (job *Job) Validate() error {
