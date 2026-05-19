@@ -7,7 +7,7 @@ import (
 	"github.com/carloshss0/video_encoder/application/repositories"
 	"github.com/carloshss0/video_encoder/domain"
 	"github.com/carloshss0/video_encoder/framework/database"
-	uuid "github.com/satori/go.uuid"
+	uuid "github.com/google/uuid"
 	"github.com/stretchr/testify/require"
 )
 
@@ -17,7 +17,7 @@ func TestVideoRepostioryDbInsert(t *testing.T) {
 	defer db.Close()
 
 	video := domain.NewVideo()
-	video.ID = uuid.NewV4().String()
+	video.ID = uuid.New().String()
 	video.FilePath = "path"
 	video.CreatedAt = time.Now()
 

@@ -6,7 +6,7 @@ import (
 	"github.com/carloshss0/video_encoder/domain"
 	"github.com/stretchr/testify/require"
 
-	uuid "github.com/satori/go.uuid"
+	uuid "github.com/google/uuid"
 )
 
 func TestValidateIfVideoIsEmpty(t *testing.T) {
@@ -27,8 +27,8 @@ func TestValidateIfVideoIDIsNotUUID(t *testing.T) {
 
 func TestValidateWhenAllFieldsAreValid(t *testing.T) {
 	video := domain.NewVideo()
-	video.ID = uuid.NewV4().String()
-	video.ResourceID = uuid.NewV4().String()
+	video.ID = uuid.New().String()
+	video.ResourceID = uuid.New().String()
 	video.FilePath = "test.mp4"
 	err := video.Validate()
 	require.NoError(t, err)
